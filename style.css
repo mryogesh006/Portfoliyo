@@ -1,0 +1,191 @@
+:root{
+  --hue: 210;               /* base hue (animated by JS) */
+  --sat: 85%;
+  --l1: 55%;
+  --l2: 45%;
+  --glass: 18,18,20;        /* glass color for dark header */
+}
+
+/* Reset/Theme */
+html,body{height:100%;}
+body{
+  background: radial-gradient(1200px 800px at 10% 10%, hsl(var(--hue) var(--sat) var(--l1) / .15), transparent 60%),
+              radial-gradient(1200px 800px at 90% 20%, hsl(calc(var(--hue)+50) var(--sat) var(--l2) / .18), transparent 65%),
+              #0b0d12;
+  color:#14171a;
+  overflow-x:hidden;
+  cursor:none; /* hide default cursor -> we use the ball */
+}
+a{color:inherit;text-decoration:none}
+.opacity-80{opacity:.8}
+.opacity-70{opacity:.7}
+.fw-800{font-weight:800}
+.fw-700{font-weight:700}
+
+/* Glassy nav */
+.glassy{
+  backdrop-filter: blur(10px);
+  background: rgba(var(--glass), .35);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.glassy-input{
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.1);
+  color:#dfe6ee;
+}
+.glassy-input:focus{box-shadow:none;border-color:rgba(255,255,255,.35)}
+
+/* Brand dot */
+.brand-dot{
+  display:inline-block;width:.9rem;height:.9rem;border-radius:50%;
+  margin-right:.4rem;background: linear-gradient(45deg,
+    hsl(var(--hue) var(--sat) 60%),
+    hsl(calc(var(--hue)+60) var(--sat) 60%));
+  box-shadow:0 0 12px hsl(var(--hue) var(--sat) 60% / .7);
+}
+
+/* Hero */
+.hero{position:relative;z-index:2}
+.txt-gradient{
+  background: linear-gradient(90deg,
+    hsl(var(--hue) var(--sat) 70%),
+    hsl(calc(var(--hue)+50) var(--sat) 70%),
+    hsl(calc(var(--hue)+90) var(--sat) 70%));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* Profile photo frame */
+.photo-frame{
+  position:relative;
+  width:min(380px, 90%);
+  margin-inline:auto;
+  aspect-ratio:1/1;
+  border-radius:28px;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  box-shadow:0 15px 60px rgba(0,0,0,.5);
+}
+.photo{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:saturate(1.05) contrast(1.05);
+}
+.photo-ring{
+  position:absolute;inset:-30%;
+  background: conic-gradient(from 0deg,
+    hsl(var(--hue) var(--sat) 60%),
+    transparent,
+    hsl(calc(var(--hue)+120) var(--sat) 55%),
+    transparent,
+    hsl(calc(var(--hue)+240) var(--sat) 60%));
+  animation: spin 8s linear infinite;
+  mix-blend-mode: color-dodge;
+}
+.photo-glow{
+  position:absolute;inset:0;pointer-events:none;
+  box-shadow: inset 0 0 120px rgba(255,255,255,.06),
+              0 0 80px hsl(var(--hue) var(--sat) 60% / .25);
+}
+
+/* Projects */
+.section{position:relative;z-index:2}
+.section-underline{
+  height:3px; width:140px; border-radius:999px;
+  background: linear-gradient(90deg,
+    hsl(var(--hue) var(--sat) 65%),
+    hsl(calc(var(--hue)+60) var(--sat) 65%));
+  box-shadow:0 0 24px hsl(var(--hue) var(--sat) 60% / .5);
+}
+.project-card{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.project-cover{
+  height:170px; width:100%;
+  background-size:cover; background-position:center;
+  filter: saturate(1.1) contrast(1.05);
+}
+.project-cover.amazon{
+  background-image:url("https://images.unsplash.com/photo-1523475496153-3d6cc0f0d4a5?q=80&w=1600&auto=format&fit=crop");
+}
+.project-cover.spotify{
+  background-image:url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1600&auto=format&fit=crop");
+}
+.project-cover.recipe{
+  background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop");
+}
+
+/* Fancy badges */
+.tech-badge{
+  padding:.25rem .6rem; border-radius:999px;
+  font-size:.8rem; letter-spacing:.2px;
+  background:linear-gradient(90deg,
+    hsl(var(--hue) var(--sat) 35% / .45),
+    hsl(calc(var(--hue)+60) var(--sat) 35% / .45));
+  border:1px solid rgba(255,255,255,.12);
+}
+
+/* Skills */
+.skills-grid{
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:.7rem;
+}
+.skill-chip{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);
+  border-radius:14px; padding:.65rem .9rem; text-align:center;
+}
+.progress-wrap{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1rem; margin-top:1.2rem}
+.prog span{display:block;margin-bottom:.35rem}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;position:relative}
+.bar i{
+  --p:75%;
+  position:absolute;left:0;top:0;height:100%;width:var(--p);
+  background:linear-gradient(90deg,
+   hsl(var(--hue) var(--sat) 60%),hsl(calc(var(--hue)+80) var(--sat) 60%));
+  box-shadow:0 0 16px hsl(var(--hue) var(--sat) 60% / .55);
+  border-radius:999px;
+  animation: grow 1.3s cubic-bezier(.2,.9,.2,1) 0s 1 both;
+}
+
+/* Hover float */
+.hover-float{
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.hover-float:hover{
+  transform: translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+/* Reveal on scroll */
+.reveal{opacity:0; transform: translateY(18px); transition: .7s ease}
+.reveal.in{opacity:1; transform: translateY(0)}
+
+/* Canvas background covers everything */
+#bg-canvas{
+  position:fixed; inset:0; z-index:0;
+}
+
+/* Custom cursor ball */
+#cursor-dot{
+  position:fixed; z-index:3; width:14px; height:14px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%,
+    #fff, hsl(var(--hue) var(--sat) 60%));
+  transform: translate(-50%,-50%);
+  pointer-events:none; mix-blend-mode:difference;
+  box-shadow: 0 0 18px #fff, 0 0 28px hsl(var(--hue) var(--sat) 60% / .8);
+}
+
+/* Buttons */
+.glow-btn{
+  box-shadow: 0 0 18px hsl(var(--hue) var(--sat) 60% / .55);
+}
+
+/* Animations */
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes grow{from{width:0}to{width:var(--p)}}
+
+/* Make Bootstrap toggler visible on dark bg */
+.navbar-toggler{border-color:rgba(255,255,255,.35)}
+.navbar-toggler-icon{filter:invert(1)}
